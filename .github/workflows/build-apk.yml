@@ -29,11 +29,12 @@ jobs:
       - name: Prebuild Android project
         run: npx expo prebuild --platform android --clean --no-install
 
-      - name: Configure Gradle memory and Kotlin
+      - name: Configure Gradle and Kotlin compatibility
         run: |
           mkdir -p android
           echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> android/gradle.properties
           echo "kotlin.compiler.execution.strategy=in-process" >> android/gradle.properties
+          echo "suppressKotlinVersionCompatibilityCheck=1.9.24" >> android/gradle.properties
 
       - name: Build Debug APK
         run: cd android && ./gradlew assembleDebug --no-daemon
