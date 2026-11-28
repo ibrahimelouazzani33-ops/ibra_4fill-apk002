@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "IBRA 4FILL",
+    "slug": "ibra-4fill",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.ibra4fill.app"
+    }
+  }
+}
